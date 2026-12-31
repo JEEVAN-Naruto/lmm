@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/ai/analyze-labels.ts": {
+      "maxDuration": 60,
+      "includeFiles": "public/ocr/eng.traineddata.gz"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --nb-cream: #FFFDF5;
+  --nb-ink: #111111;
+  --nb-lime: #B8F22D;
+  --nb-purple: #8B5CF6;
+  --nb-pink: #FF7A9A;
+  --nb-yellow: #FFE14D;
+  --nb-mint: #45D6B5;
+  --nb-sky: #60D5FA;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-color: var(--nb-cream);
+    color: var(--nb-ink);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Graph-paper grid canvas inspired by Neo-Brutalist portfolio reference */
+.nb-grid-bg {
+  background-color: var(--nb-cream);
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.nb-grid-purple {
+  background-color: var(--nb-purple);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Core Neo-Brutalist primitives */
+.nb-card {
+  background-color: #ffffff;
+  border: 2.5px solid var(--nb-ink);
+  box-shadow: 4px 4px 0 var(--nb-ink);
+  border-radius: 6px;
+}
+
+.nb-card-lg {
+  background-color: #ffffff;
+  border: 3px solid var(--nb-ink);
+  box-shadow: 6px 6px 0 var(--nb-ink);
+  border-radius: 8px;
+}
+
+.nb-btn {
+  border: 2.5px solid var(--nb-ink);
+  box-shadow: 3px 3px 0 var(--nb-ink);
+  font-weight: 700;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.nb-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--nb-ink);
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--nb-ink);
+}
+
+.nb-pill {
+  border: 2px solid var(--nb-ink);
+  box-shadow: 2px 2px 0 var(--nb-ink);
+  font-weight: 700;
+}
+
+.nb-input {
+  background-color: #ffffff;
+  border: 2.5px solid var(--nb-ink);
+  box-shadow: 3px 3px 0 var(--nb-ink);
+  color: var(--nb-ink);
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.nb-input:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--nb-purple);
+  transform: translate(-1px, -1px);
+}
+
+/* Global Neo-Brutalist elevation for inner module cards, inputs, tables & buttons */
+main .bg-white.border,
+main .bg-white.rounded,
+main .bg-white.rounded-lg,
+main .bg-white.rounded-xl {
+  border: 2.5px solid var(--nb-ink) !important;
+  box-shadow: 4px 4px 0 var(--nb-ink) !important;
+}
+
+main input:not([type='checkbox']):not([type='radio']):not([type='file']),
+main select,
+main textarea {
+  border: 2px solid var(--nb-ink) !important;
+  box-shadow: 2px 2px 0 var(--nb-ink);
+  background-color: #ffffff;
+  color: var(--nb-ink);
+}
+
+main input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+main select:focus,
+main textarea:focus {
+  outline: none !important;
+  box-shadow: 3px 3px 0 var(--nb-purple) !important;
+}
+
+/* Re-skin legacy government blue primary buttons into Neo-Brutalist Electric Lime / Violet */
+main button[class*='bg-[#004a99]'] {
+  background-color: var(--nb-lime) !important;
+  color: var(--nb-ink) !important;
+  border: 2.5px solid var(--nb-ink) !important;
+  box-shadow: 3px 3px 0 var(--nb-ink) !important;
+  font-weight: 700 !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+main button[class*='bg-[#004a99]']:hover:not(:disabled) {
+  background-color: #c8ff3d !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--nb-ink) !important;
+}
+
+main button[class*='bg-[#004a99]']:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--nb-ink) !important;
+}
+
+main table thead {
+  background-color: var(--nb-ink) !important;
+  color: #ffffff !important;
+}
+
+main table thead th {
+  color: #ffffff !important;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.05em;
+}

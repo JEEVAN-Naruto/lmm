@@ -1,0 +1,10 @@
+{
+  "name": "Truth_in",
+  "description": "Packaged Commodity Compliance Inspection System for authorized government legal metrology officers.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
