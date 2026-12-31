@@ -39,9 +39,10 @@ async function createSafeWorker(mode?: Mode): Promise<any> {
   const { createWorker } = await import('tesseract.js');
   let timer: ReturnType<typeof setTimeout> | undefined;
   let rejectEarly: ((err: Error) => void) | null = null;
+  let lastStage = 'spawning worker';
   const earlyFailure = new Promise<never>((_, reject) => {
     rejectEarly = reject;
-    timer = setTimeout(() => reject(new Error('Tesseract worker initialization timed out after 20s')), 20_000);
+    timer = setTimeout(() => reject(new Error(`Tesseract worker initialization timed out after 20s (last stage: ${lastStage})`)), 20_000);
     timer.unref?.();
   });
   const worker = await Promise.race([
@@ -49,6 +50,9 @@ async function createSafeWorker(mode?: Mode): Promise<any> {
       langPath: modelDir(),
       gzip: true,
       cacheMethod: 'none',
+      logger: (m: any) => {
+        if (m?.status) lastStage = `${m.status} ${Math.round((m.progress || 0) * 100)}%`;
+      },
       errorHandler: (err: any) => {
         rejectEarly?.(err instanceof Error ? err : new Error(String(err)));
       },
