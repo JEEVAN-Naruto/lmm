@@ -288,10 +288,14 @@ export async function prepareImage(input: Buffer, physicallyIllegible = false): 
   const { metrics } = assessed;
   let { tier, reasons } = assessed;
   if (tier !== 'HARD_REJECT') {
-    const problem = await geometryProblem(input);
-    if (problem) {
-      tier = 'ENHANCE';
-      reasons = [...reasons, problem];
+    try {
+      const problem = await geometryProblem(input);
+      if (problem) {
+        tier = 'ENHANCE';
+        reasons = [...reasons, problem];
+      }
+    } catch (err: any) {
+      console.warn('[enhance] Geometry check skipped:', err?.message);
     }
   }
   const base = { metrics, reasons, input_sha256: sha256(input), quality_tier: tier };

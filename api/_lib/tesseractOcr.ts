@@ -37,25 +37,26 @@ function modelDir(): string {
 
 async function createSafeWorker(mode?: Mode): Promise<any> {
   const { createWorker } = await import('tesseract.js');
-  let workerErr: Error | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let rejectEarly: ((err: Error) => void) | null = null;
+  const earlyFailure = new Promise<never>((_, reject) => {
+    rejectEarly = reject;
+    timer = setTimeout(() => reject(new Error('Tesseract worker initialization timed out after 20s')), 20_000);
+    timer.unref?.();
+  });
   const worker = await Promise.race([
     createWorker('eng', 1, {
       langPath: modelDir(),
       gzip: true,
       cacheMethod: 'none',
       errorHandler: (err: any) => {
-        workerErr = err instanceof Error ? err : new Error(String(err));
+        rejectEarly?.(err instanceof Error ? err : new Error(String(err)));
       },
     }),
-    new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(workerErr || new Error('Tesseract worker initialization timed out after 20s')), 20_000);
-      timer.unref?.();
-    }),
+    earlyFailure,
   ]).finally(() => {
     if (timer) clearTimeout(timer);
   });
-  if (workerErr) throw workerErr;
   // Let serverless containers freeze/exit cleanly when no OCR job is in flight.
   (worker as any)?.worker?.unref?.();
   if (mode) {

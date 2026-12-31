@@ -1342,7 +1342,6 @@ async function runQualityGate(images: ResolvedImage[]): Promise<ImageProcessingR
     let prepared: Awaited<ReturnType<typeof prepareImage>>;
     try {
       prepared = await prepareImage(bytes, img.physicallyIllegible);
-      if (prepared.quality_tier !== 'HARD_REJECT') prepared = await orientUpright(prepared, readability);
     } catch (err: any) {
       // A truncated or corrupt file must not stop the other photos from being read.
       console.warn('[vision] Photo could not be decoded:', err?.message);
@@ -1356,6 +1355,13 @@ async function runQualityGate(images: ResolvedImage[]): Promise<ImageProcessingR
         transforms_applied: [],
       });
       continue;
+    }
+    if (prepared.quality_tier !== 'HARD_REJECT') {
+      try {
+        prepared = await orientUpright(prepared, readability);
+      } catch (err: any) {
+        console.warn('[vision] Orientation check skipped:', err?.message);
+      }
     }
     img.prepared = prepared;
     let enhancedUrl: string | undefined;
