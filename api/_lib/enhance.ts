@@ -14,12 +14,31 @@ export const sha256 = (data: Buffer | string) => crypto.createHash('sha256').upd
 
 let cvPromise: Promise<any> | null = null;
 export function getCv(): Promise<any> {
-  cvPromise ??= import('@techstark/opencv-js').then(async (mod: any) => {
-    const cv = await (mod.default ?? mod);
-    if (!cv.Mat) await new Promise<void>((resolve) => (cv.onRuntimeInitialized = () => resolve()));
-    // The module is thenable-like in some builds; wrap it so awaiting callers never re-resolve it.
-    return { cv };
-  });
+  if (!cvPromise) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    cvPromise = Promise.race([
+      import('@techstark/opencv-js').then(async (mod: any) => {
+        const raw = mod.default ?? mod;
+        const cv = typeof raw === 'function' ? await raw() : await raw;
+        if (!cv.Mat) {
+          await new Promise<void>((resolve) => {
+            cv.onRuntimeInitialized = () => resolve();
+          });
+        }
+        // The module is thenable-like in some builds; wrap it so awaiting callers never re-resolve it.
+        return { cv };
+      }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('OpenCV WASM initialization timed out after 15s')), 15_000);
+        timer.unref?.();
+      }),
+    ]).finally(() => {
+      if (timer) clearTimeout(timer);
+    });
+    cvPromise.catch(() => {
+      cvPromise = null;
+    });
+  }
   return cvPromise.then((r) => r.cv);
 }
 
@@ -303,7 +322,8 @@ export async function prepareImage(input: Buffer, physicallyIllegible = false): 
 export async function orientUpright(img: PreparedImage, readability: (b: Buffer) => Promise<{ letters: number; sideways: boolean }>): Promise<PreparedImage> {
   const small = await sharp(img.working).resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true }).greyscale().png().toBuffer();
   const upright = await readability(small);
-  if (upright.letters >= 60 && !upright.sideways) return img;
+  const minUpright = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME ? 25 : 60;
+  if (upright.letters >= minUpright && !upright.sideways) return img;
   const turns = [90, 180, 270] as const;
   const tried = await Promise.all(turns.map(async (deg) => readability(await sharp(small).rotate(deg).png().toBuffer())));
   const scores = tried.map((t) => (t.sideways ? 0 : t.letters));

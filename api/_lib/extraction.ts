@@ -23,12 +23,28 @@ export interface CropReading {
 /** Reads a batch of micro-crops. Each crop may yield several independent readings. */
 export type CropReader = (crops: Array<{ field: string; image: Buffer }>) => Promise<CropReading[][]>;
 
-export const readCropsLocally: CropReader = (crops) =>
-  Promise.all(
-    crops.map(({ image }) =>
-      Promise.all([fusedDotsVariant, plainLineCrop, dotMatrixVariant].map(async (prepare) => ocrLine(await prepare(image))))
-    )
-  );
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+export const readCropsLocally: CropReader = async (crops) => {
+  if (!IS_SERVERLESS) {
+    return Promise.all(
+      crops.map(({ image }) =>
+        Promise.all([fusedDotsVariant, plainLineCrop, dotMatrixVariant].map(async (prepare) => ocrLine(await prepare(image))))
+      )
+    );
+  }
+  const results: CropReading[][] = [];
+  for (const { image } of crops) {
+    const plain = await ocrLine(await plainLineCrop(image));
+    if (plain.text.trim() && plain.confidence >= 0.72) {
+      results.push([plain]);
+      continue;
+    }
+    const fused = await ocrLine(await fusedDotsVariant(image));
+    results.push([plain, fused]);
+  }
+  return results;
+};
 
 const PASS1_LLM_CEILING = 0.85;
 const DISAGREEMENT_CAP = 0.5;
