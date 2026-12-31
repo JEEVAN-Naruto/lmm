@@ -61,8 +61,10 @@ async function createSafeWorker(mode?: Mode): Promise<any> {
   ]).finally(() => {
     if (timer) clearTimeout(timer);
   });
-  // Let serverless containers freeze/exit cleanly when no OCR job is in flight.
-  (worker as any)?.worker?.unref?.();
+  if (IS_SERVERLESS) {
+    // Let serverless containers freeze/exit cleanly when no OCR job is in flight.
+    (worker as any)?.worker?.unref?.();
+  }
   if (mode) {
     await worker.setParameters({
       tessedit_pageseg_mode: PSM[mode] as any,

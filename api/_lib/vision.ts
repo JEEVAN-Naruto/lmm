@@ -135,7 +135,7 @@ function modelFor(provider: VisionProvider): string {
     case 'openrouter':
       return pick(process.env.OPENROUTER_MODEL, 'google/gemini-3.8-flash');
     case 'gemini':
-      return pick(process.env.GEMINI_MODEL, 'gemini-2.5-flash');
+      return pick(process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite');
   }
 }
 
