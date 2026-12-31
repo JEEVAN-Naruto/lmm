@@ -1,7 +1,7 @@
 // Vercel Node serverless function: POST /api/ai/analyze-labels
 // The full OCR pipeline (provider fallback, prompts, normalization) lives in
 // api/_lib/vision.ts and is shared with the local Express server (server.ts).
-import { runLabelAnalysis } from '../_lib/vision';
+import { runLabelAnalysis } from '../_lib/vision.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {

@@ -4,8 +4,8 @@
 
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import type { NormalizedBox, QualityMetrics, QualityTier } from '../../src/types';
-import { measureQuality, triageQuality, QUALITY_LONG_EDGE } from '../../src/services/imageQuality';
+import type { NormalizedBox, QualityMetrics, QualityTier } from '../../src/types/index.js';
+import { measureQuality, triageQuality, QUALITY_LONG_EDGE } from '../../src/services/imageQuality.js';
 
 export const ENHANCEMENT_VERSION = 'cv-restore-1.0';
 const MAX_WORKING_EDGE = 3200;

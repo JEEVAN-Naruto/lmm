@@ -3,8 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { pairRows } from '../../src/services/evidence';
-import type { PageOcr } from './tesseractOcr';
+import { pairRows } from '../../src/services/evidence.js';
+import type { PageOcr } from './tesseractOcr.js';
 
 const execFileAsync = promisify(execFile);
 

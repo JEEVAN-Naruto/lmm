@@ -1,4 +1,4 @@
-import type { QualityMetrics, QualityTier } from '../types';
+import type { QualityMetrics, QualityTier } from '../types/index.js';
 
 /** Quality is always measured on a copy whose long edge is this many pixels, so thresholds are comparable. */
 export const QUALITY_LONG_EDGE = 1000;

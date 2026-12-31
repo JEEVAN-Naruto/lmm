@@ -3,8 +3,8 @@
 
 import crypto from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
-import type { AuditEntry, AuditEvent } from '../../src/types';
-import { canonicalJson, toIst } from '../../src/services/canonical';
+import type { AuditEntry, AuditEvent } from '../../src/types/index.js';
+import { canonicalJson, toIst } from '../../src/services/canonical.js';
 
 const GENESIS = '0'.repeat(64);
 const sha256 = (s: string) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');

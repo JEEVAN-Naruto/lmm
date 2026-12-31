@@ -1,4 +1,4 @@
-import { normalizeFieldValue, parseMoney, parseQuantity } from './normalizers';
+import { normalizeFieldValue, parseMoney, parseQuantity } from './normalizers.js';
 import type {
   ExtractedDeclarationField,
   FieldReview,
@@ -6,7 +6,7 @@ import type {
   OverrideReasonCode,
   TamperCheckKey,
   WorkflowState,
-} from '../types';
+} from '../types/index.js';
 
 /** Recovered (ENHANCE-tier) values can never look confident enough to skip an officer. */
 export const ENHANCE_CONFIDENCE_CAP = 0.6;

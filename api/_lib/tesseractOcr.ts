@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import type { OcrWord } from '../../src/services/evidence';
+import type { OcrWord } from '../../src/services/evidence.js';
 
 type Mode = 'auto' | 'sparse' | 'line';
 const PSM: Record<Mode, string> = { auto: '3', sparse: '11', line: '7' };

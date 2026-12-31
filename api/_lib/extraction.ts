@@ -1,12 +1,12 @@
 // Stage 3 — evidence attachment and the fine micro-crop pass.
 // This module only reads labels. It never decides compliance.
 
-import type { NormalizedBox } from '../../src/types';
-import { locatePassage, locateText, padBox, pairRows, unionBoxes, type OcrWord } from '../../src/services/evidence';
-import { normalizeFieldValue, parseLabelDate, parseMoney, parseQuantity } from '../../src/services/normalizers';
-import { ENHANCE_CONFIDENCE_CAP } from '../../src/services/reviewPolicy';
-import { cropWorking, dotMatrixVariant, fusedDotsVariant, type PreparedImage } from './enhance';
-import { ocrLine, plainLineCrop, type PageOcr } from './tesseractOcr';
+import type { NormalizedBox } from '../../src/types/index.js';
+import { locatePassage, locateText, padBox, pairRows, unionBoxes, type OcrWord } from '../../src/services/evidence.js';
+import { normalizeFieldValue, parseLabelDate, parseMoney, parseQuantity } from '../../src/services/normalizers.js';
+import { ENHANCE_CONFIDENCE_CAP } from '../../src/services/reviewPolicy.js';
+import { cropWorking, dotMatrixVariant, fusedDotsVariant, type PreparedImage } from './enhance.js';
+import { ocrLine, plainLineCrop, type PageOcr } from './tesseractOcr.js';
 
 export interface EvidenceImage {
   imageId?: string;

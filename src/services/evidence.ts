@@ -1,4 +1,4 @@
-import type { NormalizedBox } from '../types';
+import type { NormalizedBox } from '../types/index.js';
 
 export interface OcrWord {
   text: string;

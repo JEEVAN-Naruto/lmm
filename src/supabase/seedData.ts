@@ -6,7 +6,7 @@ import {
   CommodityCategory,
   RuleExemption,
   RuleApplicability,
-} from '../types';
+} from '../types/index.js';
 
 export const INITIAL_PROFILES: Profile[] = [
   {

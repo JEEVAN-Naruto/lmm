@@ -11,7 +11,7 @@ import {
   INITIAL_RULE_EXEMPTIONS,
   INITIAL_RULE_APPLICABILITY,
   INITIAL_INSPECTIONS,
-} from '../../src/supabase/seedData';
+} from '../../src/supabase/seedData.js';
 import type {
   CommodityCategory,
   Product,
@@ -23,13 +23,11 @@ import type {
   InspectionImage,
   GeneratedReport,
   AuditEvent,
-} from '../../src/types';
-import { appendAudit, initAuditLog, listAudit, verifyAudit } from './auditLog';
+} from '../../src/types/index.js';
+import { appendAudit, initAuditLog, listAudit, verifyAudit } from './auditLog.js';
 
-export const DATA_DIR = path.join(process.cwd(), 'data');
-export const UPLOADS_IMAGES_DIR = path.join(DATA_DIR, 'uploads', 'inspection-images');
-export const UPLOADS_REPORTS_DIR = path.join(DATA_DIR, 'uploads', 'reports');
-export const SQLITE_DB_PATH = path.join(DATA_DIR, 'lm_scanner.sqlite');
+import { DATA_DIR, UPLOADS_IMAGES_DIR, UPLOADS_REPORTS_DIR, SQLITE_DB_PATH } from './paths.js';
+export { DATA_DIR, UPLOADS_IMAGES_DIR, UPLOADS_REPORTS_DIR, SQLITE_DB_PATH };
 
 type CollectionName =
   | 'categories'

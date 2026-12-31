@@ -15,10 +15,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { runOfflineNativeOcrBatch, normalizePackagingOcrText } from './localOcr';
-import { DATA_DIR } from './localDb';
-import { detectDietaryMark, ENHANCEMENT_VERSION, orientUpright, prepareImage, sha256, visionCopy } from './enhance';
-import { ocrPage, readability } from './tesseractOcr';
+import { runOfflineNativeOcrBatch, normalizePackagingOcrText } from './localOcr.js';
+import { DATA_DIR } from './paths.js';
+import { detectDietaryMark, ENHANCEMENT_VERSION, orientUpright, prepareImage, sha256, visionCopy } from './enhance.js';
+import { ocrPage, readability } from './tesseractOcr.js';
 import {
   attachEvidence,
   finishFields,
@@ -26,8 +26,8 @@ import {
   refineFields,
   type CropReader,
   type EvidenceImage,
-} from './extraction';
-import type { ImageProcessingRecord, NormalizedBox } from '../../src/types';
+} from './extraction.js';
+import type { ImageProcessingRecord, NormalizedBox } from '../../src/types/index.js';
 
 export type VisionProvider = 'local_vision' | 'local_ocr' | 'groq' | 'openrouter' | 'gemini';
 
